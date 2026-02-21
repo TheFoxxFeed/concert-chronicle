@@ -70,7 +70,7 @@
   --input: 240 5% 20%;
   --ring: 280 80% 60%;
 
-  --radius: 0rem; /* Sharp edges for industrial feel */
+  --radius: 0.75rem; /* Softened rounded corners */
 }
 
 @layer base {
