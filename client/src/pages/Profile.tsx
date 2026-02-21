@@ -1,6 +1,6 @@
 import Layout from "@/components/Layout";
 import { CURRENT_USER } from "@/lib/mockData";
-import { MapPin, Calendar, Users, Settings } from "lucide-react";
+import { MapPin, Calendar, Users, Settings, Music } from "lucide-react";
 
 export default function Profile() {
   return (

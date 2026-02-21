@@ -42,10 +42,12 @@ export default function Timeline() {
                     {/* Dot on timeline */}
                     <div className="absolute -left-[41px] top-6 w-4 h-4 rounded-full bg-card border-2 border-muted-foreground group-hover:border-primary group-hover:bg-primary transition-colors z-10 shadow-[0_0_0_4px_hsl(var(--background))]" />
 
-                    <Link href={`/concert/${concert.id}`}>
-                      <a className="block bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all hover:translate-x-1 duration-200">
-                        <div className="flex flex-col md:flex-row">
-                          {/* Date Column */}
+                    <Link 
+                      href={`/concert/${concert.id}`}
+                      className="block bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all hover:translate-x-1 duration-200"
+                    >
+                      <div className="flex flex-col md:flex-row">
+                        {/* Date Column */}
                           <div className="bg-muted/30 p-4 flex flex-col items-center justify-center min-w-[100px] border-b md:border-b-0 md:border-r border-border">
                             <span className="text-2xl font-bold font-display text-foreground">
                               {new Date(concert.date).getDate()}
@@ -78,7 +80,6 @@ export default function Timeline() {
                             </div>
                           </div>
                         </div>
-                      </a>
                     </Link>
                   </motion.div>
                 ))}

@@ -14,8 +14,8 @@ export default function ConcertDetail() {
         <div className="flex flex-col items-center justify-center h-[50vh] text-center">
           <h1 className="text-4xl font-bold font-display text-muted-foreground mb-4">404</h1>
           <p className="text-xl">Concert not found in the archives.</p>
-          <Link href="/">
-            <a className="mt-8 text-primary hover:underline">Return to Base</a>
+          <Link href="/" className="mt-8 text-primary hover:underline">
+            Return to Base
           </Link>
         </div>
       </Layout>
@@ -25,11 +25,12 @@ export default function ConcertDetail() {
   return (
     <Layout>
       <div className="max-w-4xl mx-auto">
-        <Link href="/">
-          <a className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary mb-6 transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Feed</span>
-          </a>
+        <Link 
+          href="/"
+          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary mb-6 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to Feed</span>
         </Link>
 
         {/* Hero Header */}

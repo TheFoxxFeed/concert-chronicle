@@ -15,9 +15,11 @@ export default function ConcertCard({ concert, index }: ConcertCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.1 }}
     >
-      <Link href={`/concert/${concert.id}`}>
-        <a className="block group relative overflow-hidden rounded-lg bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(217,70,239,0.15)]">
-          {/* Image Section */}
+      <Link 
+        href={`/concert/${concert.id}`}
+        className="block group relative overflow-hidden rounded-lg bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(217,70,239,0.15)]"
+      >
+        {/* Image Section */}
           <div className="relative h-48 w-full overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent z-10" />
             <img 
@@ -79,7 +81,6 @@ export default function ConcertCard({ concert, index }: ConcertCardProps) {
               </div>
             )}
           </div>
-        </a>
       </Link>
     </motion.div>
   );
