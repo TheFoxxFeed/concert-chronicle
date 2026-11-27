@@ -13,6 +13,9 @@ import Profile from "@/pages/Profile";
 
 import Connections from "@/pages/Connections";
 
+import Friends from "@/pages/Friends";
+import SharedShow from "@/pages/SharedShow";
+
 function Router() {
   return (
     <Switch>
@@ -23,6 +26,8 @@ function Router() {
       <Route path="/profile" component={Profile} />
       <Route path="/connections" component={Connections} />
       <Route path="/concert/:id" component={ConcertDetail} />
+      <Route path="/friends" component={Friends} />
+      <Route path="/show/:id" component={SharedShow} />
       <Route component={NotFound} />
     </Switch>
   );

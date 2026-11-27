@@ -2,10 +2,14 @@ import { useState } from "react";
 import { Check, CalendarCheck, LockKeyhole, Sparkles } from "lucide-react";
 import type { Concert } from "@/lib/mockData";
 
+import SharedAttendance from "./SharedAttendance";
+import { useSocialSession } from "@/lib/social";
+
 const options = ["Going", "Interested", "Was there"] as const;
 type Attendance = typeof options[number];
 
 export default function ShowAttendance({ concert }: { concert: Concert }) {
+  const session = useSocialSession();
   const key = "giglog-rsvp:" + concert.id;
   const [choice, setChoice] = useState<Attendance | null>(() => {
     try {
@@ -37,7 +41,7 @@ export default function ShowAttendance({ concert }: { concert: Concert }) {
         <CalendarCheck size={20} aria-hidden="true" className="text-secondary" />
         <h2 className="text-2xl font-bold">{past ? "Who was there?" : "Who's going?"}</h2>
       </div>
-      <p className="mt-1 text-sm text-muted-foreground">Friends’ attendance will appear here when accounts are available.</p>
+      {!session && <>
       <div className="mt-4 flex flex-wrap gap-2">
         {available.map(option => (
           <button key={option} type="button" aria-pressed={choice === option} onClick={() => select(option)}
@@ -51,6 +55,8 @@ export default function ShowAttendance({ concert }: { concert: Concert }) {
         <LockKeyhole size={14} aria-hidden="true" /> Your response is private and saved on this device.
       </p>
       <p role="status" className="mt-1 text-sm text-muted-foreground">{message}</p>
+      </>}
+      <SharedAttendance concert={concert} options={available} />
       {concert.eventUrl && (
         <a className="mt-2 inline-flex min-h-11 items-center text-secondary underline" href={concert.eventUrl} target="_blank" rel="noreferrer">
           Open event listing

@@ -7,7 +7,7 @@ import { Link } from "wouter";
 export default function Home() {
   const concerts = getConcerts();
   const journal = concerts.filter(concert => concert.user.id === CURRENT_USER.id);
-  const activity = concerts.filter(concert => concert.user.id !== CURRENT_USER.id);
+
 
   return (
     <Layout>
@@ -25,19 +25,9 @@ export default function Home() {
           <ConcertCard key={concert.id} concert={concert} index={index} />
         ))}
       </section>
-      <section className="mt-7" aria-labelledby="friend-activity">
+      <section className="mt-7 rounded-3xl border border-border bg-card p-4" aria-labelledby="friend-activity">
         <h2 id="friend-activity" className="text-2xl font-bold">Friends’ activity</h2>
-        <p className="mb-3 text-sm text-muted-foreground">Sample activity</p>
-        <ul className="divide-y divide-border rounded-3xl border border-border bg-card">
-          {activity.map(concert => (
-            <li key={concert.id}>
-              <Link href={`/concert/${concert.id}`} className="block rounded-3xl px-4 py-3 hover:bg-primary/10">
-                <p><span className="text-secondary">@{concert.user.username}</span> saw <strong>{concert.artist}</strong></p>
-                <p className="mt-1 text-sm text-muted-foreground">{concert.venue} · {concert.city}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <Link href="/friends" className="inline-flex min-h-11 items-center text-secondary underline">Open friends feed</Link>
       </section>
     </Layout>
   );
