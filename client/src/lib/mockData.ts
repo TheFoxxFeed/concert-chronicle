@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 export interface User {
   id: string;
   username: string;
@@ -26,6 +24,7 @@ export interface Concert {
   notes?: string;
   rating?: number; // 1-5
   tour?: string;
+  eventUrl?: string;
 }
 
 export const CURRENT_USER: User = {
@@ -80,11 +79,21 @@ export const MOCK_CONCERTS: Concert[] = [
   }
 ];
 
-// Simple in-memory store for prototype
-let concerts = [...MOCK_CONCERTS];
+const journalKey = "giglog-journal:v1";
 
-export const getConcerts = () => concerts;
-export const addConcert = (concert: Concert) => {
-  concerts = [concert, ...concerts];
-};
-export const getConcertById = (id: string) => concerts.find(c => c.id === id);
+function personalConcerts(): Concert[] {
+  try {
+    const concerts = JSON.parse(localStorage.getItem(journalKey) ?? "[]");
+    return Array.isArray(concerts) ? concerts : [];
+  } catch {
+    return [];
+  }
+}
+
+export const getConcerts = () => [...personalConcerts(), ...MOCK_CONCERTS];
+
+export function addConcert(concert: Concert) {
+  localStorage.setItem(journalKey, JSON.stringify([concert, ...personalConcerts()]));
+}
+
+export const getConcertById = (id: string) => getConcerts().find(c => c.id === id);

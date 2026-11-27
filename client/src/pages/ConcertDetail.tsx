@@ -1,5 +1,6 @@
 import { useRoute, Link } from "wouter";
 import Layout from "@/components/Layout";
+import ShowAttendance from "@/components/ShowAttendance";
 import { getConcertById } from "@/lib/mockData";
 import { Calendar, MapPin, Music2, ArrowLeft, Clock } from "lucide-react";
 import { motion } from "framer-motion";
@@ -34,16 +35,16 @@ export default function ConcertDetail() {
         </Link>
 
         {/* Hero Header */}
-        <div className="relative h-[400px] w-full rounded-2xl overflow-hidden mb-8 border border-border shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+        <div className="relative min-h-72 sm:min-h-96 w-full rounded-2xl overflow-hidden mb-8 border border-border shadow-[0_0_40px_rgba(0,0,0,0.5)]">
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10" />
           <div className="absolute inset-0 bg-black/40 z-10" />
           <img 
             src={concert.image} 
             alt={concert.artist} 
-            className="w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover"
           />
           
-          <div className="absolute bottom-0 left-0 right-0 p-8 z-20">
+          <div className="relative grid min-h-72 sm:min-h-96 items-end p-4 sm:p-8 z-20">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -54,11 +55,11 @@ export default function ConcertDetail() {
                   {concert.tour || "Concert"}
                 </span>
                 <span className="bg-background/40 backdrop-blur-md text-white border border-white/10 px-3 py-1 rounded text-sm font-bold uppercase tracking-widest">
-                  {new Date(concert.date).getFullYear()}
+                  {new Date(concert.date + "T12:00:00").getFullYear()}
                 </span>
               </div>
               
-              <h1 className="text-5xl md:text-7xl font-black font-display text-white mb-4 tracking-tight drop-shadow-lg">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl font-black font-display text-white mb-4 tracking-tight drop-shadow-lg">
                 {concert.artist.toUpperCase()}
               </h1>
               
@@ -69,12 +70,14 @@ export default function ConcertDetail() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Calendar className="w-5 h-5 text-secondary" />
-                  <span>{new Date(concert.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                  <span>{new Date(concert.date + "T12:00:00").toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
                 </div>
               </div>
             </motion.div>
           </div>
         </div>
+
+        <ShowAttendance key={concert.id} concert={concert} />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Main Content */}

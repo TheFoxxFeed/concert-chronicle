@@ -14,6 +14,15 @@ const formSchema = z.object({
   city: z.string().optional(),
   tour: z.string().optional(),
   notes: z.string().optional(),
+  eventUrl: z.string().trim().max(2000).refine(value => {
+    if (!value) return true;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password;
+    } catch {
+      return false;
+    }
+  }, "Enter a full HTTPS event link.").optional(),
 });
 
 export default function AddConcert() {
@@ -33,9 +42,9 @@ export default function AddConcert() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Mock creating a new concert
+
     const newConcert = {
-      id: `c${Date.now()}`,
+      id: crypto.randomUUID(),
       ...values,
       city: values.city || "Unknown City",
       image: "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=800&q=80",
@@ -44,7 +53,12 @@ export default function AddConcert() {
       setlist: []
     };
     
-    addConcert(newConcert);
+    try {
+      addConcert(newConcert);
+    } catch {
+      toast({ title: "Couldn’t save this show", description: "Check that browser storage is available and try again.", variant: "destructive" });
+      return;
+    }
     toast({
       title: "Concert Logged!",
       description: "Your show has been added to the timeline.",
@@ -123,6 +137,13 @@ export default function AddConcert() {
               </div>
             </div>
             
+            <div className="space-y-2">
+              <label htmlFor="event-url" className="text-xs uppercase font-bold tracking-widest text-muted-foreground">Event link (optional)</label>
+              <input id="event-url" type="url" inputMode="url" {...form.register("eventUrl")} placeholder="https://…" className="w-full rounded-lg border border-border bg-background/50 p-3" />
+              <p className="text-sm text-muted-foreground">Paste a link from a ticket seller, venue, or festival.</p>
+              {form.formState.errors.eventUrl && <p role="alert" className="text-sm text-destructive">{form.formState.errors.eventUrl.message}</p>}
+            </div>
+
             <div className="space-y-2">
               <label className="text-xs uppercase font-bold tracking-widest text-muted-foreground">Photos</label>
               <div className="border-2 border-dashed border-border rounded-lg p-8 flex flex-col items-center justify-center text-muted-foreground hover:border-primary/50 hover:bg-primary/5 transition-all cursor-pointer">
