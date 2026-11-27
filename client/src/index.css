@@ -102,3 +102,59 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--primary));
 }
+
+/* Concert journal */
+:root {
+  --background: 267 45% 6%;
+  --card: 269 37% 12%;
+  --popover: 269 37% 12%;
+  --primary: 323 100% 70%;
+  --primary-foreground: 274 62% 8%;
+  --secondary: 191 100% 66%;
+  --secondary-foreground: 274 62% 8%;
+  --muted-foreground: 273 19% 74%;
+  --border: 273 29% 26%;
+  --input: 273 29% 32%;
+  --ring: 191 100% 66%;
+  --radius: 1.15rem;
+}
+
+.gig-shell {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 84% 0%, #46164a 0, transparent 38rem),
+    radial-gradient(ellipse at 0% 42%, #171341 0, transparent 30rem),
+    hsl(var(--background));
+}
+.gig-header { max-width: 74rem; margin-inline: auto; padding: 1rem 1.15rem; }
+.gig-brand { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; font: 700 1.7rem/1 var(--font-display); letter-spacing: .07em; text-transform: uppercase; }
+.gig-brand svg, .gig-brand span span { color: #ff8f5b; }
+.gig-main { max-width: 70rem; margin-inline: auto; padding: .45rem 1.15rem calc(6rem + env(safe-area-inset-bottom)); }
+.gig-nav {
+  position: fixed; inset: auto 0 0; z-index: 50;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .15rem; padding: .55rem max(.4rem, env(safe-area-inset-right)) calc(.55rem + env(safe-area-inset-bottom)) max(.4rem, env(safe-area-inset-left));
+  border-top: 1px solid hsl(var(--border)); background: #150b22f5; backdrop-filter: blur(16px);
+}
+.gig-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .28rem; min-height: 52px; border-radius: 1.15rem; color: hsl(var(--muted-foreground)); font-size: .67rem; font-weight: 600; text-align: center; }
+.gig-tab[aria-current] { background: #ffffff13; color: hsl(var(--secondary)); }
+.gig-tab-add { color: hsl(var(--primary)); }
+.gig-tab-add svg { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-radius: 50%; width: 28px; height: 28px; padding: 4px; }
+.gig-hero { display: grid; align-items: end; gap: 1.1rem; padding: clamp(1rem, 5vw, 2rem); margin-bottom: 1.2rem; border: 1px solid #a765c470; border-radius: 1.65rem; background: radial-gradient(ellipse at 100% 0%, #70274b 0, transparent 75%), linear-gradient(120deg, #2c1a49, #271338); }
+.gig-hero h1 { margin: 0; font-size: clamp(2.65rem, 11vw, 5rem); font-weight: 700; letter-spacing: -.035em; line-height: .95; }
+.gig-hero p { margin-top: .55rem; color: #e7d0ee; }
+.gig-cta { display: inline-flex; width: fit-content; min-height: 48px; align-items: center; justify-content: center; gap: .6rem; padding: .65rem 1rem; border-radius: 999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-weight: 750; }
+.gig-show-grid { display: grid; gap: .95rem; }
+.gig-card { background: linear-gradient(145deg, #261637, #180e25); border-radius: 1.35rem; }
+.gig-card-cover { background: radial-gradient(ellipse at 85% 20%, #74366b, transparent 70%), #281849; }
+.gig-shell :focus-visible { outline: 2px solid hsl(var(--secondary)); outline-offset: 3px; }
+.gig-main form :is(input, textarea, select) { font-size: max(16px, 1em); }
+.gig-main form button { min-height: 44px; }
+
+@media (min-width: 48rem) {
+  .gig-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.15rem 2rem; }
+  .gig-nav { position: static; display: flex; gap: .35rem; padding: .25rem; border: 1px solid hsl(var(--border)); border-radius: 999px; }
+  .gig-tab { flex-direction: row; gap: .4rem; min-height: 44px; padding-inline: .85rem; border-radius: 999px; font-size: .8rem; }
+  .gig-main { padding: 1rem 2rem 3rem; }
+  .gig-hero { grid-template-columns: 1fr auto; }
+  .gig-show-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}

@@ -17,14 +17,14 @@ export default function ConcertCard({ concert, index }: ConcertCardProps) {
     >
       <Link 
         href={`/concert/${concert.id}`}
-        className="block group relative overflow-hidden rounded-lg bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(217,70,239,0.15)]"
+        className="gig-card block group relative overflow-hidden border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(217,70,239,0.15)]"
       >
         {/* Image Section */}
-          <div className="relative h-48 w-full overflow-hidden">
+          <div className="gig-card-cover relative h-36 sm:h-48 w-full overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent z-10" />
             <img 
               src={concert.image} 
-              alt={concert.artist} 
+              alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale-[30%] group-hover:grayscale-0"
             />
             
@@ -39,7 +39,7 @@ export default function ConcertCard({ concert, index }: ConcertCardProps) {
           <div className="p-5 relative z-20 -mt-12">
             <div className="flex items-start justify-between">
               <div>
-                <h3 className="text-2xl font-bold font-display text-white group-hover:text-primary transition-colors tracking-wide">
+                <h3 className="text-3xl font-bold font-display text-white group-hover:text-primary transition-colors tracking-wide">
                   {concert.artist}
                 </h3>
                 {concert.tour && (

@@ -11,6 +11,8 @@ import Timeline from "@/pages/Timeline";
 import Discover from "@/pages/Discover";
 import Profile from "@/pages/Profile";
 
+import Connections from "@/pages/Connections";
+
 function Router() {
   return (
     <Switch>
@@ -19,6 +21,7 @@ function Router() {
       <Route path="/timeline" component={Timeline} />
       <Route path="/discover" component={Discover} />
       <Route path="/profile" component={Profile} />
+      <Route path="/connections" component={Connections} />
       <Route path="/concert/:id" component={ConcertDetail} />
       <Route component={NotFound} />
     </Switch>

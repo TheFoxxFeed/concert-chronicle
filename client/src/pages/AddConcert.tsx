@@ -2,10 +2,9 @@ import Layout from "@/components/Layout";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Calendar, MapPin, Music, Search, Ticket, Image as ImageIcon } from "lucide-react";
-import { useLocation } from "wouter";
+import { Calendar, MapPin, Music, Image as ImageIcon } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import { addConcert, CURRENT_USER } from "@/lib/mockData";
-import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
@@ -20,7 +19,6 @@ const formSchema = z.object({
 export default function AddConcert() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [isSearching, setIsSearching] = useState(false);
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,26 +52,6 @@ export default function AddConcert() {
     setLocation("/");
   }
 
-  // Mock Setlist.fm Search
-  const handleSearch = () => {
-    const artist = form.getValues("artist");
-    if (!artist) return;
-    
-    setIsSearching(true);
-    // Simulate API delay
-    setTimeout(() => {
-      setIsSearching(false);
-      // Auto-fill some mock data if found
-      form.setValue("venue", "The Independent");
-      form.setValue("city", "San Francisco, CA");
-      form.setValue("tour", "2024 World Tour");
-      toast({
-        title: "Match Found!",
-        description: `Found setlist data for ${artist} on Setlist.fm`,
-      });
-    }, 1500);
-  };
-
   return (
     <Layout>
       <div className="max-w-2xl mx-auto">
@@ -82,28 +60,7 @@ export default function AddConcert() {
           <p className="text-muted-foreground">Add a past concert to your history or upcoming show.</p>
         </div>
 
-        {/* Integration Toggles */}
-        <div className="grid grid-cols-2 gap-4 mb-8">
-          <button 
-            type="button"
-            onClick={handleSearch}
-            className="flex flex-col items-center justify-center p-6 bg-card border border-border rounded-lg hover:border-primary/50 hover:bg-primary/5 transition-all group"
-          >
-            <div className={`w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary group-hover:text-white transition-colors ${isSearching ? "animate-pulse" : ""}`}>
-              <Search className="w-5 h-5" />
-            </div>
-            <span className="font-bold text-sm">Import from Setlist.fm</span>
-            <span className="text-xs text-muted-foreground mt-1">Auto-fill setlist & venue</span>
-          </button>
-
-          <button className="flex flex-col items-center justify-center p-6 bg-card border border-border rounded-lg hover:border-secondary/50 hover:bg-secondary/5 transition-all group">
-            <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center mb-3 group-hover:bg-secondary group-hover:text-white transition-colors">
-              <Ticket className="w-5 h-5" />
-            </div>
-            <span className="font-bold text-sm">Connect Ticket Acct</span>
-            <span className="text-xs text-muted-foreground mt-1">Live Nation / Ticketmaster</span>
-          </button>
-        </div>
+        <Link href="/connections" className="mb-4 inline-flex min-h-11 items-center text-secondary underline-offset-4 hover:underline">Setlist and ticket connections</Link>
 
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <div className="space-y-4 bg-card/50 p-6 rounded-lg border border-border backdrop-blur-sm">
